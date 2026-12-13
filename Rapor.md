@@ -37,13 +37,13 @@ python -m tools.verify
 python main.py --evaluate
 python -m unittest discover -s tests
 ```
-Önceki deney kaydında 20 otomatik test başarılıdır. Ekip, son uygulama kontrolünü ve geliştirme eşik taramasını kendi bilgisayarında tamamladığını bildirmiştir; eşik taramasının CSV çıktısı henüz depoda yer almamaktadır. [Kullanım kılavuzu](docs/kullanim_kilavuzu.md).
+Proje deney kayıtlarında 20 başarılı otomatik test bulunmaktadır. Ekibin son çalışma bildirimine göre uygulama kontrolü ve geliştirme eşik taraması yerel bilgisayarda tamamlanmıştır. Eşik taramasının çıktı dosyası `results/esik_karsilastirmasi.csv` olarak üretilir. [Kullanım kılavuzu](docs/kullanim_kilavuzu.md).
 
 ## 7. Ekip çalışması
-README'deki görev dağılımına göre Samet veri/ön işleme, Talha kenar/morfoloji/arayüz/ölçüm görev alanına sahiptir. Fotoğraf çekimi ve kontrol ortak çalışma olarak bildirilmiştir. PR #2 ve #3 Samet hesabından açılmış ve birleştirilmiştir; bireysel Talha kod katkısı ve ekip üyesi incelemesi bu kayıtlarda doğrulanmamıştır. Yapay zekâ desteği [YapayZeka.md](YapayZeka.md) içinde açıklanır. 
+Samet Aydemir’in görev alanı veri seti, ön işleme, perspektif düzeltme ve arka plan farkıdır. Talha Bektaş’ın görev alanı kenar tespiti, morfolojik işlemler, doluluk analizi, arayüz ve performans ölçümleridir. Fotoğraf çekimi, etiket kontrolü ve uygulama denemeleri ortak çalışmalardır. GitHub katkı kayıtları [PR #2](https://github.com/aydemirsamet/ParkVision/pull/2), [PR #3](https://github.com/aydemirsamet/ParkVision/pull/3) ve [README](README.md) üzerinden incelenebilir. Ekip katkılarının kayıt durumu [teslim kayıtlarında](docs/final_teslim_kontrol.md), kullanılan yapay zekâ desteği [YapayZeka.md](YapayZeka.md) dosyasında açıklanır.
 
 ## 8. Sonuç ve sınırlılıklar
-Klasik yöntemlerle maket üzerinde güçlü sonuçlar elde edilmiştir. Gölge/ışık/açı koşullarının düzen bazında kayıtları, ayrı test çekim oturumu ve tamamen boş test sahnesi eksiktir. 35 düzenin 13'ünde en az üç kare bulunmaktadır; tüm karelerin ışık ve açı koşulları ayrı ayrı kayıt altına alınmamıştır. Yeni test verisi mevcut sabit eşiklerle değerlendirilmeli, eşikler yeni test sonuçlarına göre ayarlanmamalıdır. Sentetik ön geliştirme ve web araştırması ana sonuçlara dahil değildir.
+Klasik yöntemlerle maket üzerinde güçlü sonuçlar elde edilmiştir. Deney 35 doluluk düzenini kapsar; bunların 13'ünde en az üç kare bulunmaktadır. Işık ve açı koşullarının tüm düzenler için ayrıntılı kaydı ve bağımsız çekim oturumu bilgisi bulunmadığından sonuçlar mevcut maketle sınırlı yorumlanmalıdır. Tamamen boş maket örnekleri geliştirme kümesindedir. Yeni test verisi mevcut sabit eşiklerle değerlendirilmeli, eşikler yeni test sonuçlarına göre ayarlanmamalıdır. Sentetik ön geliştirme ve web araştırması ana sonuçlara dahil değildir.
 
 ## 9. Kaynaklar
 [Literatür incelemesi](Literatur.md) · [Tam rapor ve kaynakça](docs/ParkVision_Final_Raporu.pdf).
