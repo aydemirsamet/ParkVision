@@ -96,3 +96,7 @@ Bu ek, kaynak erişim durumlarının web üzerinden doğrulanmasını, README.md
 - Uygulama durumu: Dosya güncellemeleri GitHub üzerinden gerçekleştirildi. Kaynak kodu, fotoğraflar, etiketler ve deney sonuçları değiştirilmedi.
 - Doğrulama: Ekip, yerel eşik karşılaştırmasını tamamladığını bildirdi. CSV çıktısı henüz depoda bulunmadığından sayısal sonuçlar bu oturumda doğrulanmadı. Öğrenci kaynak incelemeleri ve bireysel PR kayıtları doğrulanmış sayılmadı.
 - Öğrenci değerlendirmesi: Önceki oturumdaki öğrenci bölümünde gerçek çalışma ve kontroller belirtilmelidir.
+
+## Açıklama — 13 Aralık 2026
+
+Uygulamanın veya eşik betiğinin yapay zekâ tarafından yeniden çalıştırılmadığına ilişkin önceki kayıtlar, ekibin kendi bilgisayarında yaptığı çalışmaları kapsamaz. Ekip uygulama kontrolünü ve eşik karşılaştırmasını tamamladığını bildirmiştir. Bu oturumda ChatGPT teknik belgelerin anlatımını ve bağlantılarını düzenledi; deney verileri ve kaynak kodu değişmedi. [Deney ve teslim kayıtları](docs/final_teslim_kontrol.md).
