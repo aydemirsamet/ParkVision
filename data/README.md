@@ -1,26 +1,36 @@
 # ParkVision veri seti
 
-Fiziksel otopark maketinde çekilen 101 kaynak JPG: DSC_9341.JPG–DSC_9441.JPG. Altı park alanı (P1–P6) için boş (0) ve dolu (1) etiketleri kullanılır.
+Fiziksel otopark maketinden elde edilen 101 JPG fotoğrafı (DSC_9341.JPG–DSC_9441.JPG). Her görüntü P1–P6 olmak üzere altı park alanı için 0 (boş) veya 1 (dolu) etiketi içerir.
 
-## Dosya yapısı
+| Veri | Sayı |
+|---|---:|
+| Fotoğraf | 101 |
+| Park alanı etiketi | 606 |
+| Doluluk düzeni | 35 |
+| Geliştirme fotoğrafı | 72 |
+| Test fotoğrafı | 29 |
 
-- `data/raw/`: uzun kenarı en fazla 1500 piksel, JPEG kalite 92 olan çalışma kopyaları.
-- `data/raw_original/`: yerel orijinal fotoğraflar; Git dışında tutulabilir.
-- `data/sample/`: küçük çalıştırılabilir örnekler.
-- `data/labels.csv`: 101 fotoğrafın P1–P6 etiketleri.
-- `data/calibration.json`: iki boş referans görüntüsünün köşeleri.
-- `data/orientation.json`: görüntü yönleri.
-- `data/config.json`: geliştirme kümesinden seçilmiş eşikler.
-- `data/manifest.csv`: kaynak ve çalışma dosyalarının SHA-256 kayıtları (yükleme bekliyor).
+## Klasör ve dosya düzeni
 
-Orijinallerden çalışma kopyası üretmek için:
+- `raw/`: çalışma fotoğrafları (uzun kenar en fazla 1500 piksel, JPEG kalite 92).
+- `raw_original/`: orijinal fotoğraflar için yerel klasör.
+- `sample/`: örnek görüntüler.
+- `labels.csv`: park alanı etiketleri ve veri ayrımı.
+- `calibration.json`: referans görüntülerin köşe koordinatları.
+- `orientation.json`: görüntü yönleri.
+- `config.json`: yöntem eşikleri ve referans görüntü.
+- `manifest.csv`: kaynak ve çalışma kopyalarının dosya doğrulama kayıtları.
+
+## Görüntü hazırlama
+
+Proje ana dizininden:
 
 ```sh
 python tools/resize.py data/raw_original data/raw
 ```
 
-## Etiketler ve ayrım
+## Etiketleme ve veri ayrımı
 
-Başlık sağda iken P1–P3 sağda, P4–P6 soldadır. İki park alanını kullanılamaz hale getiren araç her iki alan için dolu kabul edilir. Aynı doluluk düzeninin görüntüleri farklı kümelere dağıtılmaz: 72 geliştirme, 29 test fotoğrafı. Referans DSC_9346.JPG geliştirme kümesindedir.
+Başlık sağdayken P1–P3 sağda, P4–P6 soldadır. İki park alanının kullanımını engelleyen araç her iki alanı dolu hale getirir. Aynı doluluk düzenine ait fotoğraflar tek kümede tutulur. DSC_9346.JPG referans görüntüsüdür.
 
-Fotoğrafların yüklenmesi, bağımsız öğrenci etiket kontrolü ve farklı çekim koşullarının doğrulanması beklenmektedir.
+Çalıştırma için çalışma fotoğrafları `data/raw/` dizinine yerleştirilir. Dosya adları etiket tablosuyla aynı olmalıdır.
