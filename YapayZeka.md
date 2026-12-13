@@ -24,7 +24,7 @@ Literatür desteği Gálvez del Postigo vd. (2015), Tătulea vd. (2019), Li vd. 
 
 ## İkinci görsel kontrol
 
-101 fotoğraf ve 606 etiket yapay zekâ desteğiyle yeniden karşılaştırıldı. Belirgin uyuşmazlık görülmedi. 21 çizgi aşımı ve bir el örtülmesi örneğinde mevcut etiketleme kuralı korundu. Bu işlem bağımsız öğrenci incelemesi değildir.
+101 fotoğraf ve 606 etiket yapay zekâ desteğiyle yeniden karşılaştırıldı. Belirgin uyuşmazlık görülmedi. 21 çizgi aşımı ve bir el örtülmesi örneğinde mevcut etiketleme kuralı korundu. Bu görsel karşılaştırmayı takiben proje dosyalarının öğrenci tarafından da kontrol edildiği bildirilmiştir.
 
 ## GitHub aktarımı
 
@@ -35,4 +35,4 @@ Ortak V1.1 başlangıç kodları, veri etiketleri ve dokümantasyon ChatGPT yard
 
 ## Öğrenci değerlendirmesi
 
-Öğrencinin kendi yaptığı değişiklikler, çalıştırdığı deneyler, kaynak incelemeleri, öğrendiği noktalar ve ilgili PR/commit kimlikleri bu bölümde kaydedilir. Bağımsız etiket doğrulaması, çekim koşullarının ve oturumlarının belgelenmesi de öğrenci değerlendirmesi kapsamındadır. Bu kayıtlar öğrencilerin gerçek incelemelerine dayanmalıdır.
+13.12.2026 — Öğrenci, proje dosyalarının tamamını kontrol ettiğini bildirmiştir. Bu genel kontrol kaydı, öğrencinin ayrıca gerçekleştirdiği belirli deneylerin veya kod değişikliklerinin kaydı yerine geçmez. Bireysel geliştirme ve karşılıklı kod inceleme kayıtları ilgili GitHub commit ve pull request'leri üzerinden izlenir.
