@@ -12,6 +12,8 @@ Boş otopark fotoğrafını referans aldık. Bir yöntem her bölgedeki parlakl�
 
 ## Masaüstü uygulaması
 
+Windows’ta Python 3.12 kuruluysa proje klasöründeki `ParkVision.bat` dosyasını açın. İlk çalıştırmada bağımlılıklar kurulur.
+
 [Kurulum ve kullanım kılavuzu](docs/kullanim_kilavuzu.md) · [Yöntemlerin karşılaştırması](results/talha/README.md)
 
 `python main.py` ile fotoğraf açabilir, üç yöntemin maskelerini karşılaştırabilir ve işaretli sonucu PNG olarak kaydedebilirsiniz.
@@ -32,6 +34,8 @@ python -m unittest discover -s tests
 İlk betik önce [veri setini](data/README.md) kontrol eder. Ardından üç yöntemi 101 fotoğrafta çalıştırır ve [karar tablosunu](results/samet/kararlar.csv) yeniden oluşturur.
 
 29 test fotoğrafında arka plan farkı ve kenar yöntemi 174 alanın tamamını doğru sınıflandırdı. Birleşik yöntem bir alanı kaçırdı. [Deney raporunda](results/samet/README.md) bu fotoğrafı ve işlem adımlarını görebilirsiniz.
+
+[Samet dalının teknik incelemesi ve uygulamadaki düzeltmeler](docs/samet_inceleme.md)
 
 ## Görev dağılımı
 

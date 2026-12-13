@@ -8,7 +8,9 @@ ParkVision, maketteki altı park alanını bir fotoğraf üzerinden inceler. Ör
 
 Python 3.12 kullanın. ZIP indirdiyseniz önce dosyaları çıkarın. Terminali `main.py` dosyasının bulunduğu klasörde açın. Aşağıdaki kurulum komutlarını ilk çalıştırmada bir kez kullanmanız yeterli.
 
-### Windows · PowerShell
+### Windows
+
+Python 3.12 ve Python başlatıcısı kuruluysa ZIP’i çıkardıktan sonra `ParkVision.bat` dosyasına çift tıklayabilirsiniz. Bu dosya proje içinde sanal ortam oluşturur, gerekli paketleri kontrol eder ve uygulamayı açar. İlk kurulum internet bağlantısı gerektirir. Komutları kendiniz çalıştırmak isterseniz PowerShell’i kullanabilirsiniz.
 
 ```powershell
 py -3.12 -m venv .venv
@@ -37,7 +39,7 @@ Sonraki açılışlarda yalnızca son komutu çalıştırın. Kılavuzun devamı
 
 ## Üç yöntemin ayrıldığı örnek
 
-**Çizgi ihlali** düğmesi DSC_9435.JPG fotoğrafını açar. Birleşik yöntemde P2 boş görünüyor. **Maske** görünümüne geçip yöntemi **Kenar** olarak değiştirin. P2 bu kez dolu sayılıyor. Etiketle karşılaştırmak için [deney sonuçlarına](../results/talha/README.md) bakabilirsiniz.
+**Çizgi ihlali** düğmesi DSC_9435.JPG fotoğrafını açar. Birleşik yöntemde P2 boş görünüyor. **Maske** görünümüne geçip yöntemi **Kenar** olarak değiştirin. P2 bu kez dolu sayılıyor. Sağ paneldeki **Farklı karar** uyarısı, seçili eşikle elde edilen sonucu diğer iki yöntemin kayıtlı eşiklerdeki kararlarıyla karşılaştırır. Uyarı çıkan alanı fotoğraf üzerinde kontrol edin. Etiketle karşılaştırmak için [deney sonuçlarına](../results/talha/README.md) bakabilirsiniz.
 
 ## Komut satırı
 
@@ -52,5 +54,5 @@ python -m unittest discover -s tests
 ## Sınırlar
 
 - Uygulama bu maketin yerleşimine göre ayarlanmıştır. Başka bir otoparkta kutuların ve boş referansın yeniden belirlenmesi gerekir.
-- Depodaki fotoğraflar için kayıtlı yönler ve varsa köşe bilgileri kullanılır. Harici dosyalarda bu bilgiler otomatik bulunur. Çizgiler kutulardan uzaksa fotoğrafı daha yukarıdan ve düzgün ışıkta tekrar çekin.
+- Manifestteki dosya özetiyle eşleşen fotoğraflar kayıtlı yönü ve varsa köşe bilgilerini kullanır. Diğer fotoğraflarda yön ve köşeler otomatik bulunur. Çok düşük kontrastta uygulama yeni fotoğraf ister. Çizgiler kutulardan uzaksa fotoğrafı daha yukarıdan ve düzgün ışıkta tekrar çekin.
 - Canlı kamera bağlantısı yoktur. Arayüzün otomatik kontrolü Linux üzerinde sanal ekran modunda yapılmıştır.

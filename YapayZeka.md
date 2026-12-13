@@ -32,3 +32,5 @@ Ekip her iki baskıyı kullandığını ve ilk 60–70 karenin A3 olduğunu beli
 ## Masaüstü uygulaması ve değerlendirme
 
 Codex, `talha-occupancy-ui` dalında önceki görüntü işleme kodunu modüllere ayırdı. PySide6 arayüzünü, komut satırı girişini, değerlendirme kodunu, testleri ve kullanım kılavuzunu hazırladı. Deney tabloları ve grafikler aynı fotoğraflar ve kayıtlı eşiklerle üretildi. Önceki karar tablosuyla 303 tahmin karşılaştırıldı. Dalın adı görev alanını gösteriyor. Talha’nın bireysel geliştirmeleri ve ekip incelemesi ayrıca GitHub kayıtlarından takip edilebilir.
+
+Codex, [teknik inceleme notunu](docs/samet_inceleme.md) hazırladı. Köşe ve kontrast kontrolünü, kopyalanan fotoğraflar için içerik eşleştirmesini, yöntemler arasındaki karar farkı uyarısını, ek testleri ve Windows başlatıcısını Talha dalına ekledi. Windows başlatıcısı henüz Windows üzerinde denenmedi.

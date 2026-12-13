@@ -180,6 +180,9 @@ class Window(QMainWindow):
             line.addWidget(score)
             line.addWidget(status)
             self.slots[key] = (bar, score, status)
+        self.agreement = label("")
+        self.agreement.setWordWrap(True)
+        right.addWidget(self.agreement)
         right.addStretch()
         note = label("Yüzde, alandaki işaretli piksel oranıdır. Eşiğe ulaşan alan dolu sayılır.", "muted")
         note.setWordWrap(True)
@@ -237,6 +240,14 @@ class Window(QMainWindow):
             return
         method = self.method.currentData()
         decisions, annotated = self.frame.result(method, self.threshold.value()/100)
+        thresholds = {**self.analyzer.thresholds, method: self.threshold.value()/100}
+        differing = self.frame.disagreements(thresholds)
+        message = ("Farklı karar: " + ", ".join(differing) if differing
+                   else "Üç yöntem de aynı kararı verdi.")
+        self.agreement.setText(message)
+        color, bg = ("#98411b", "#fff2de") if differing else ("#3d586c", "#edf3f6")
+        self.agreement.setStyleSheet(
+            f"font-size:13px;color:{color};background:{bg};padding:8px;border-radius:6px;")
         count = sum(decisions.values())
         self.summary.setText(f"{6-count} boş     /     {count} dolu")
         for key, (bar, score, status) in self.slots.items():

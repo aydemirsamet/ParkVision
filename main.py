@@ -18,13 +18,19 @@ def main():
         for row in evaluate():
             print(row["split"], row["method"], f"F1={row['f1']:.4f}", f"MAE={row['mae']:.4f}")
     elif args.image:
-        from src.occupancy import Analyzer
+        import cv2
+        from src.occupancy import Analyzer, DATA
         from src.vision import write_image
         if args.output and (args.output.resolve() == args.image.resolve() or
                             args.output.suffix.lower() not in (".png", ".jpg", ".jpeg")):
             parser.error("Çıktı için kaynak dosyadan farklı bir PNG veya JPG yolu seçin.")
-        analyzer = Analyzer()
-        frame = analyzer.analyze(args.image)
+        if args.output and args.output.resolve().is_relative_to(DATA):
+            parser.error("Çıktıyı veri setinin dışında bir klasöre kaydedin.")
+        try:
+            analyzer = Analyzer()
+            frame = analyzer.analyze(args.image)
+        except (ValueError, OSError, cv2.error) as exc:
+            parser.error(str(exc))
         method = args.method or analyzer.selected
         decisions, image = frame.result(method, analyzer.thresholds[method])
         print(method, " ".join(f"{key}={v}" for key, v in decisions.items()))

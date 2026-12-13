@@ -26,6 +26,7 @@ class InterfaceTest(unittest.TestCase):
         win.prev.click()
         self.assertEqual(win.frame.path.name, "DSC_9405.JPG")
         win.load(win.analyzer.raw / "DSC_9435.JPG")
+        self.assertIn("P2", win.agreement.text())
         self.assertEqual(win.slots["P2"][2].text(), "Boş")
         win.method.setCurrentIndex(win.method.findData("edge"))
         self.assertEqual(win.slots["P2"][2].text(), "Dolu")
