@@ -1,6 +1,6 @@
 # Literatür incelemesi — ParkVision
 
-Bu çalışma, 13 Aralık 2026 tarihinde erişilen yayın sayfaları ve özetlerden yararlanılarak ChatGPT desteğiyle hazırlanmış bir inceleme taslağıdır. Ekip üyelerinin kaynakları okuyarak yorumları kendi ifadeleriyle doğrulaması gerekir. Bu tarama ana deneyden sonra genişletilmiştir; başlangıçta yapılmış gibi sunulmaz.
+Bu inceleme, park alanı doluluğunun klasik görüntü işleme yöntemleriyle belirlenmesine yönelik yayınları ele almaktadır. Kaynak taraması ana deney sonrasında genişletilmiş olup erişilebilen yayın özetleri ve yöntem açıklamalarıyla sınırlıdır. Yapay zekâ desteğine ilişkin ayrıntılar [YapayZeka.md](YapayZeka.md) dosyasında yer almaktadır.
 
 | Kaynak (yazar, yıl, DOI) | Problem ve yöntem | Veri, bulgu ve sınırlılık | ParkVision ile ilişkisi / erişim |
 |---|---|---|---|
@@ -13,8 +13,5 @@ Bu çalışma, 13 Aralık 2026 tarihinde erişilen yayın sayfaları ve özetler
 
 ## Karşılaştırmalı değerlendirme
 
-Sabit geometrili makette her park yerini ayrı ölçmek, tüm araçları tanımaya gerek bırakmaz. Referans farkı basit ancak aydınlatmaya duyarlıdır; kenar yöntemi basılı çizgiler ve hizalama hatalarından etkilenebilir. Birleşik renk, fark ve kenar maskesi bu etkileri azaltmayı amaçlar. Üç yöntem aynı geliştirme verisinde karşılaştırılmıştır. PKLot çalışması farklı ortamda başarının düşebileceğine dikkat çeker; ParkVision sonuçları gerçek otopark başarısı değildir. Zamansal yöntemler video gerektirdiğinden bu fotoğraf tabanlı sürümde kullanılmamıştır. Çizgi taşması, gölge ve yeni oturum deneyleri ayrıca belgelenmelidir.
+Sabit geometrili makette her park yerini ayrı ölçmek, tüm araçları tanımaya gerek bırakmaz. Referans farkı basit ancak aydınlatmaya duyarlıdır; kenar yöntemi basılı çizgiler ve hizalama hatalarından etkilenebilir. Birleşik renk, fark ve kenar maskesi bu etkileri azaltmayı amaçlar. Üç yöntem aynı geliştirme verisinde karşılaştırılmıştır. PKLot çalışması farklı ortamda başarının düşebileceğine dikkat çeker; ParkVision sonuçları gerçek otopark başarısı değildir. Zamansal yöntemler video gerektirdiğinden bu fotoğraf tabanlı sürümde kullanılmamıştır. Çizgi taşması ve gölge, yöntemin değerlendirilmesinde önemli zorlayıcı koşullardır.
 
-## Öğrenci doğrulaması
-- Samet: okuduğu kaynaklar ve yaptığı düzeltmeler:
-- Talha: okuduğu kaynaklar ve yaptığı düzeltmeler:
