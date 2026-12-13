@@ -37,9 +37,13 @@ python -m unittest discover -s tests
 
 [Samet dalının teknik incelemesi ve uygulamadaki düzeltmeler](docs/samet_inceleme.md)
 
-## Görev dağılımı
+## Birlikte yaptığımız çalışmalar
 
-Maketin 101 fotoğrafını ekip olarak çektik. [Etiket kontrol tablosunda](data/etiket_kontrol.csv) her fotoğraf için Samet ve Talha’nın onay kayıtları bulunuyor.
+Samet ve Talha olarak otopark maketinin 101 fotoğrafını profesyonel bir fotoğraf makinesiyle birlikte çektik. Fotoğrafları Google Drive’a yükledik. [Etiket kontrol tablosunda](data/etiket_kontrol.csv) her fotoğraf için ikimizin de onayı yer alıyor.
+
+Kodları birlikte inceleyip uygulamayı çalıştırdık. Denediğimiz sırada programın çalışmasında bir sorunla karşılaşmadık. Park yerlerinin ne kadar doğru tespit edildiğini ise [deney sonuçlarında](results/talha/README.md) ayrı değerlendirdik.
+
+## Görev dağılımı
 
 | Ekip üyesi | Sorumluluk alanı |
 |---|---|
