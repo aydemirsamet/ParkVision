@@ -2,6 +2,9 @@
 import cv2
 import numpy as np
 
+from .edge_detection import canny, new_edges as subtract_edges
+from .morphology import combine, morphology
+
 W,H=840,594
 SLOTS={}
 for i in range(6):
@@ -89,12 +92,8 @@ def prepare(warp):
     # Aydınlık değişimine karşı zemine göre oranlı normalize et.
     gray=np.clip(g*150/max(center,35),0,255).astype(np.uint8)
     chroma=lab[:,:,1:]-np.median(lab[int(.2*H):int(.8*H),int(.43*W):int(.57*W),1:].reshape(-1,2),axis=0)
-    edges=cv2.Canny(gray,45,115)
+    edges=canny(gray)
     return gray,chroma,edges,center
-
-def morphology(mask):
-    kernel=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(5,5))
-    return cv2.morphologyEx(cv2.morphologyEx(mask,cv2.MORPH_OPEN,kernel),cv2.MORPH_CLOSE,kernel)
 
 def features(warp,ref):
     """Aynı park alanlarında üç klasik ölçüm: fark, kenar, birleşik."""
@@ -106,13 +105,8 @@ def features(warp,ref):
     diff=morphology((delta>35).astype(np.uint8)*255)
     # Renksel sapma, gölgenin oluşturduğu yalnızca parlaklık farkından bağımsız kanıt.
     color=morphology((chroma>19).astype(np.uint8)*255)
-    # Yeni kenarlar: referans çizgilerinin küçük hizalama hatalarına tolerans.
-    re_d=cv2.dilate(re,np.ones((9,9),np.uint8))
-    new_edges=cv2.bitwise_and(e,cv2.bitwise_not(re_d))
-    # Gölgeyi azaltmak için koyu farkı yalnızca kenara yakınsa kullan.
-    edge_near=cv2.dilate(new_edges,np.ones((15,15),np.uint8))
-    strong=(delta>58)&(g>rg)
-    fused=morphology(((color>0)|strong|((diff>0)&(edge_near>0))).astype(np.uint8)*255)
+    new_edges = subtract_edges(e, re)
+    fused = combine(color, diff, new_edges, (delta > 58) & (g > rg))
     scores={}
     for key,(x0,y0,x1,y1) in SLOTS.items():
         # çizgi, stoper ve P etiketi sınırlarını dışarıda bırak.
@@ -126,7 +120,9 @@ def features(warp,ref):
     return scores,{"gray":g,"delta":delta,"edges":new_edges,"difference":diff,"color":color,"hybrid":fused},light
 
 def predict(scores,method,threshold):
-    return {key:int(v[method]>=threshold) for key,v in scores.items()}
+    # Önceki betiklerin vision.predict çağrısını koru.
+    from .occupancy import predict as classify
+    return classify(scores, method, threshold)
 
 def annotate(warp,labels):
     result=warp.copy()

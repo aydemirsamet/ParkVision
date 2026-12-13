@@ -10,6 +10,14 @@ Fotoğrafları farklı açılardan çektiğimiz için aynı park yeri her karede
 
 Boş otopark fotoğrafını referans aldık. Bir yöntem her bölgedeki parlaklık farkını, diğeri Canny ile bulunan yeni kenarları ölçüyor. Birleşik yöntem renk değişimini de hesaba katıyor. Her yöntem kendi eşiğine göre altı ayrı karar veriyor.
 
+## Masaüstü uygulaması
+
+[Kurulum ve kullanım kılavuzu](docs/kullanim_kilavuzu.md) · [Yöntemlerin karşılaştırması](results/talha/README.md)
+
+`python main.py` ile fotoğraf açabilir, üç yöntemin maskelerini karşılaştırabilir ve işaretli sonucu PNG olarak kaydedebilirsiniz.
+
+![ParkVision masaüstü ekranı](docs/arayuz.png)
+
 ## Deneyi çalıştırma
 
 Python 3.12 ile proje klasöründe şu komutları çalıştırabilirsiniz.
@@ -17,9 +25,11 @@ Python 3.12 ile proje klasöründe şu komutları çalıştırabilirsiniz.
 ```sh
 python -m pip install -r requirements.txt
 python -m tools.verify
+python main.py --evaluate
+python -m unittest discover -s tests
 ```
 
-Betik önce [veri setini](data/README.md) kontrol eder. Ardından üç yöntemi 101 fotoğrafta çalıştırır ve [karar tablosunu](results/samet/kararlar.csv) yeniden oluşturur.
+İlk betik önce [veri setini](data/README.md) kontrol eder. Ardından üç yöntemi 101 fotoğrafta çalıştırır ve [karar tablosunu](results/samet/kararlar.csv) yeniden oluşturur.
 
 29 test fotoğrafında arka plan farkı ve kenar yöntemi 174 alanın tamamını doğru sınıflandırdı. Birleşik yöntem bir alanı kaçırdı. [Deney raporunda](results/samet/README.md) bu fotoğrafı ve işlem adımlarını görebilirsiniz.
 
