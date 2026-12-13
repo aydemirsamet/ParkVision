@@ -4,17 +4,23 @@ Fiziksel otopark maketinde çekilen 101 kaynak JPG: DSC_9341.JPG–DSC_9441.JPG.
 
 ## Dosya yapısı
 
-- Orijinal fotoğraflar: yaklaşık 420 MB.
-- `data/raw/`: analizde kullanılan çalışma kopyaları.
-- `data/labels.csv`: P1–P6 etiketleri, doluluk düzenleri ve geliştirme/test ayrımı.
-- `data/manifest.csv`: kaynak ve çalışma kopyalarının dosya eşlemesi ve hash kayıtları.
+- `data/raw/`: uzun kenarı en fazla 1500 piksel, JPEG kalite 92 olan çalışma kopyaları.
+- `data/raw_original/`: yerel orijinal fotoğraflar; Git dışında tutulabilir.
+- `data/sample/`: küçük çalıştırılabilir örnekler.
+- `data/labels.csv`: 101 fotoğrafın P1–P6 etiketleri.
+- `data/calibration.json`: iki boş referans görüntüsünün köşeleri.
+- `data/orientation.json`: görüntü yönleri.
+- `data/config.json`: geliştirme kümesinden seçilmiş eşikler.
+- `data/manifest.csv`: kaynak ve çalışma dosyalarının SHA-256 kayıtları (yükleme bekliyor).
 
-## Veri ayrımı
+Orijinallerden çalışma kopyası üretmek için:
 
-Aynı doluluk düzenine ait fotoğraflar farklı kümelere dağıtılmaz. Mevcut deney planı 72 geliştirme ve 29 test görüntüsünden oluşmaktadır.
+```sh
+python tools/resize.py data/raw_original data/raw
+```
 
-## Kontrol ve teslim durumu
+## Etiketler ve ayrım
 
-Fotoğraflar ve CSV dosyaları henüz bu dala yüklenmemiştir. Orijinal fotoğrafların erişimi, etiketlerin öğrenci kontrolü ve çekim koşulları teslim öncesi doğrulanmalıdır.
+Başlık sağda iken P1–P3 sağda, P4–P6 soldadır. İki park alanını kullanılamaz hale getiren araç her iki alan için dolu kabul edilir. Aynı doluluk düzeninin görüntüleri farklı kümelere dağıtılmaz: 72 geliştirme, 29 test fotoğrafı. Referans DSC_9346.JPG geliştirme kümesindedir.
 
-Geliştirme ve araç kullanım kayıtları için [YapayZeka.md](../YapayZeka.md) dosyasına bakınız.
+Fotoğrafların yüklenmesi, bağımsız öğrenci etiket kontrolü ve farklı çekim koşullarının doğrulanması beklenmektedir.
