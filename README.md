@@ -60,10 +60,10 @@ Projeyi geliştirirken [ChatGPT ve Codex’ten destek aldık](YapayZeka.md). Kod
 
 ## Final teslim belgeleri
 
-- [Literatür incelemesi](Literatur.md): yayın bağlantıları ve yöntem karşılaştırması; öğrenci okuma/doğrulama kayıtları tamamlanmalıdır.
-- [Markdown proje raporu](Rapor.md): yöntemler, mevcut deney sonuçları ve sınırlılıklar.
-- [Final teslim kontrolü](docs/final_teslim_kontrol.md): bağımsız çekim ve ekip incelemesi dahil açık işler.
-- [Çekim kayıt şablonu](data/cekim_kaydi_sablon.csv): yalnız gerçek çekim bilgileriyle doldurulur.
+- [Literatür incelemesi](Literatur.md): yayınlar ve yöntem karşılaştırması.
+- [Final proje raporu (PDF)](docs/ParkVision_Final_Raporu.pdf) · [Markdown raporu](Rapor.md).
+- [Deney ve teslim kayıtları](docs/final_teslim_kontrol.md).
+- [Özgün fotoğraf arşivi ve veri açıklaması](data/README.md).
 
 Geliştirme kümesindeki alternatif eşikleri karşılaştırmak için:
 
@@ -71,4 +71,4 @@ Geliştirme kümesindeki alternatif eşikleri karşılaştırmak için:
 python -m tools.compare_thresholds
 ```
 
-Bu komut test görüntülerini kullanmaz ve kayıtlı eşikleri değiştirmez. Sonuç dosyası `results/esik_karsilastirmasi.csv` olur. Yeni betiğin gerçek görüntüler üzerinde çalıştırılması ve çıktının kontrolü beklenmektedir.
+Bu komut test görüntülerini kullanmaz ve kayıtlı eşikleri değiştirmez. Sonuç dosyası `results/esik_karsilastirmasi.csv` olur. Ekip eşik taramasını yerel bilgisayarda çalıştırdığını bildirmiştir; CSV çıktısı depoya eklenmemiştir.
