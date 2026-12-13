@@ -44,7 +44,7 @@ Codex, [teknik inceleme notunu](docs/samet_inceleme.md) hazırladı. Köşe ve k
 - Katılan öğrenci: öğrenci tarafından doğrulanacak.
 - Araç: ChatGPT (GPT-6.2).
 - Amaç: yönerge, PDF rapor ve GitHub ana dalı arasındaki uyumu incelemek; eksik teslim dosyalarını hazırlamak.
-- İlgili uygulama: final-teslim-kontrol dalı; PR bağlantısı öğrenci tarafından eklenecek.
+- İlgili uygulama: final-teslim-kontrol dalı; [PR #4](https://github.com/aydemirsamet/ParkVision/pull/4).
 
 ### Yapay zekâ katkısı
 | İş | Katkı türü | Dosya | Uygulama durumu |
@@ -87,3 +87,12 @@ Bu ek, kaynak erişim durumlarının web üzerinden doğrulanmasını, README.md
 - Yapay zekâ katkısı: özgün Drive arşivi bağlantısı ve teslim durumuna ilişkin notlar dosyaya eklendi. Kaynak künyeleri Canny, Liu vd., Pratomo vd., PKLot ve Gálvez del Postigo vd. için web yayın/özet kayıtlarıyla tekrar karşılaştırıldı; PKLot yayın sayfasının özeti ve giriş bölümü erişilebilir. Öğrencilerin kaynakları bizzat okuduğu doğrulanmadı.
 - Öğrenci bildirimi: uygulama kendi bilgisayarlarında son kez çalıştırıldı; mevcut 101 çekimle devam edilecek. Bu bildirim yapay zekânın yürüttüğü test değildir. Yerel GitHub klonlama bu oturumda DNS nedeniyle başarısız; eşik deneyinin gerçek fotoğraflarla yürütülmesi doğrulanmadı.
 - Öğrencinin dolduracağı değerlendirme: hangi kod ve kaynaklar kontrol edildi, hangi değişiklikler yapıldı, ne öğrenildi, kontrol eden öğrenciler:
+
+
+## Oturum — 13 Aralık 2026 / Belge düzenlemesi
+
+- Araç: ChatGPT (GPT-6.2).
+- Katkı: Literatur.md, Rapor.md, README.md ve docs/final_teslim_kontrol.md dosyalarındaki tekrarlanan açıklamalar sadeleştirildi, PDF rapor bağlantıları eklendi.
+- Uygulama durumu: Dosya güncellemeleri GitHub üzerinden gerçekleştirildi. Kaynak kodu, fotoğraflar, etiketler ve deney sonuçları değiştirilmedi.
+- Doğrulama: Ekip, yerel eşik karşılaştırmasını tamamladığını bildirdi. CSV çıktısı henüz depoda bulunmadığından sayısal sonuçlar bu oturumda doğrulanmadı. Öğrenci kaynak incelemeleri ve bireysel PR kayıtları doğrulanmış sayılmadı.
+- Öğrenci değerlendirmesi: Önceki oturumdaki öğrenci bölümünde gerçek çalışma ve kontroller belirtilmelidir.
