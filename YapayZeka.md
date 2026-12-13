@@ -10,7 +10,7 @@ Park yerlerinin doluluğunu Python ve OpenCV ile hesaplıyoruz. Program çalış
 
 V1.1 için önceki kayıtta altı otomatik test ve bir komut satırı örneği yer alıyor. Ayrıca 101 fotoğraftaki 606 etiket araç desteğiyle gözden geçirildi.
 
-Codex, [doğrulama betiğini](tools/verify.py) yazıp Samet’in dalında çalıştırdı. [Sonuçları ve örnek görüntüleri](results/samet/README.md) depoya ekledi ve Markdown dosyalarını düzenledi. Bu çalışmada Windows arayüzü ve canlı kamera denenmedi.
+Codex, [doğrulama betiğini](tools/verify.py) yazıp Samet’in dalında çalıştırdı. [Sonuçları ve örnek görüntüleri](results/samet/README.md) depoya ekledi ve Markdown dosyalarını düzenledi. Bu ilk otomatik kontrol Windows arayüzünü ve canlı kamerayı kapsamıyordu.
 
 ## GitHub kayıtları
 
@@ -28,3 +28,9 @@ Codex, otomatik yön seçimi için Sobel tabanlı değişikliği ve [yön testle
 ## Park alanlarının koordinat kontrolü
 
 Ekip her iki baskıyı kullandığını ve ilk 60–70 karenin A3 olduğunu belirtti. Codex bu bilgiye göre [koordinat kontrolünü](results/samet/koordinatlar/README.md), ölçüm betiğini ve testleri hazırladı. Son 31 karenin A4 olduğu varsayımı raporda ayrıca belirtildi.
+
+## Masaüstü uygulaması ve değerlendirme
+
+Codex, `talha-occupancy-ui` dalında önceki görüntü işleme kodunu modüllere ayırdı. PySide6 arayüzünü, komut satırı girişini, değerlendirme kodunu, testleri ve kullanım kılavuzunu hazırladı. Deney tabloları ve grafikler aynı fotoğraflar ve kayıtlı eşiklerle üretildi. Önceki karar tablosuyla 303 tahmin karşılaştırıldı. Dalın adı görev alanını gösteriyor. Ekip, kodları birlikte incelediğini ve uygulamayı çalıştırdığını bildirdi. Bu çalışma [README’de](README.md) ortak katkı olarak yer alıyor. GitHub’daki PR inceleme kayıtları ayrı tutuluyor.
+
+Codex, [teknik inceleme notunu](docs/samet_inceleme.md) hazırladı. Köşe ve kontrast kontrolünü, kopyalanan fotoğraflar için içerik eşleştirmesini, yöntemler arasındaki karar farkı uyarısını, ek testleri ve Windows başlatıcısını Talha dalına ekledi. Samet ve Talha daha sonra kendi bilgisayarlarında `ParkVision.bat` dosyasını çalıştırıp 101 fotoğrafı birlikte kontrol ettiklerini ve sonuçlarda hata fark etmediklerini bildirdi.

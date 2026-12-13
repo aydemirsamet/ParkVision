@@ -2,6 +2,9 @@
 import cv2
 import numpy as np
 
+from .edge_detection import canny, new_edges as subtract_edges
+from .morphology import combine, morphology
+
 W,H=840,594
 SLOTS={}
 for i in range(6):
@@ -15,6 +18,12 @@ for i in range(6):
 def read_image(path):
     """Windows'ta Türkçe yol adları da desteklenir."""
     data=np.fromfile(str(path),dtype=np.uint8)
+    return decode_image(data, path)
+
+
+def decode_image(data, path):
+    if not data.size:
+        raise ValueError(f"Dosya boş: {path}")
     image=cv2.imdecode(data,cv2.IMREAD_COLOR)
     if image is None: raise ValueError(f"Görüntü okunamadı: {path}")
     return image
@@ -34,6 +43,8 @@ def order_corners(q):
 def find_page(im):
     """Kağıdın nötr renk bölgesini Lab ile ayır, konturdan dört köşe çıkar."""
     h,w=im.shape[:2]
+    if min(h, w) < 32 or max(h, w) > 8 * min(h, w):
+        raise ValueError("Fotoğrafın boyutları maket analizi için uygun değil.")
     work=cv2.resize(im,(1000,round(1000*h/w)),interpolation=cv2.INTER_AREA)
     lab=cv2.cvtColor(work,cv2.COLOR_BGR2LAB);hh,ww=lab.shape[:2]
     b,a=lab[:,:,2],lab[:,:,1]
@@ -43,7 +54,7 @@ def find_page(im):
     mask=cv2.morphologyEx(mask,cv2.MORPH_CLOSE,np.ones((17,17),np.uint8))
     mask=cv2.morphologyEx(mask,cv2.MORPH_OPEN,np.ones((5,5),np.uint8))
     contours,_=cv2.findContours(mask,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
-    if not contours: raise ValueError("Kağıt bulunamadı; dört köşeyi elle verin.")
+    if not contours: raise ValueError("Kâğıt bulunamadı. Dört köşenin de göründüğü bir fotoğraf seçin.")
     hull=cv2.convexHull(max(contours,key=cv2.contourArea))
     if cv2.contourArea(hull)<.08*hh*ww: raise ValueError("Kağıt alanı çok küçük.")
     for eps in (.012,.018,.025,.035,.045,.06):
@@ -71,11 +82,15 @@ def rectify(im,corners=None,orientation="auto"):
     if orientation not in ("left", "right", "auto"):
         raise ValueError("Yön left, right veya auto olmalı.")
     q=find_page(im) if corners is None else np.asarray(corners,np.float32)
-    if q.shape!=(4,2) or not np.isfinite(q).all() or cv2.contourArea(q)<.025:
+    if (q.shape != (4, 2) or not np.isfinite(q).all()
+            or not cv2.isContourConvex(q) or cv2.contourArea(q, oriented=True) < .025
+            or (corners is not None and ((q < 0).any() or (q > 1).any()))):
         raise ValueError("Geçersiz dört köşe.")
     h,w=im.shape[:2]
     matrix=cv2.getPerspectiveTransform(q*np.array([w,h],np.float32),np.float32([[0,0],[W-1,0],[W-1,H-1],[0,H-1]]))
     warp=cv2.warpPerspective(im,matrix,(W,H),borderMode=cv2.BORDER_REPLICATE)
+    if cv2.cvtColor(warp, cv2.COLOR_BGR2GRAY).std() < 3:
+        raise ValueError("Kontrast çok düşük. Park çizgilerinin göründüğü bir fotoğraf seçin.")
     direction=detect_orientation(warp) if orientation=="auto" else orientation
     if direction=="left":warp=cv2.rotate(warp,cv2.ROTATE_180)
     return warp,q,direction
@@ -89,12 +104,8 @@ def prepare(warp):
     # Aydınlık değişimine karşı zemine göre oranlı normalize et.
     gray=np.clip(g*150/max(center,35),0,255).astype(np.uint8)
     chroma=lab[:,:,1:]-np.median(lab[int(.2*H):int(.8*H),int(.43*W):int(.57*W),1:].reshape(-1,2),axis=0)
-    edges=cv2.Canny(gray,45,115)
+    edges=canny(gray)
     return gray,chroma,edges,center
-
-def morphology(mask):
-    kernel=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(5,5))
-    return cv2.morphologyEx(cv2.morphologyEx(mask,cv2.MORPH_OPEN,kernel),cv2.MORPH_CLOSE,kernel)
 
 def features(warp,ref):
     """Aynı park alanlarında üç klasik ölçüm: fark, kenar, birleşik."""
@@ -106,13 +117,8 @@ def features(warp,ref):
     diff=morphology((delta>35).astype(np.uint8)*255)
     # Renksel sapma, gölgenin oluşturduğu yalnızca parlaklık farkından bağımsız kanıt.
     color=morphology((chroma>19).astype(np.uint8)*255)
-    # Yeni kenarlar: referans çizgilerinin küçük hizalama hatalarına tolerans.
-    re_d=cv2.dilate(re,np.ones((9,9),np.uint8))
-    new_edges=cv2.bitwise_and(e,cv2.bitwise_not(re_d))
-    # Gölgeyi azaltmak için koyu farkı yalnızca kenara yakınsa kullan.
-    edge_near=cv2.dilate(new_edges,np.ones((15,15),np.uint8))
-    strong=(delta>58)&(g>rg)
-    fused=morphology(((color>0)|strong|((diff>0)&(edge_near>0))).astype(np.uint8)*255)
+    new_edges = subtract_edges(e, re)
+    fused = combine(color, diff, new_edges, (delta > 58) & (g > rg))
     scores={}
     for key,(x0,y0,x1,y1) in SLOTS.items():
         # çizgi, stoper ve P etiketi sınırlarını dışarıda bırak.
@@ -126,7 +132,9 @@ def features(warp,ref):
     return scores,{"gray":g,"delta":delta,"edges":new_edges,"difference":diff,"color":color,"hybrid":fused},light
 
 def predict(scores,method,threshold):
-    return {key:int(v[method]>=threshold) for key,v in scores.items()}
+    # Önceki betiklerin vision.predict çağrısını koru.
+    from .occupancy import predict as classify
+    return classify(scores, method, threshold)
 
 def annotate(warp,labels):
     result=warp.copy()
