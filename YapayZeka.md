@@ -68,3 +68,8 @@ Teknik doğrulama: 6 otomatik birim/entegrasyon testi geçti, CLI örneği P1–
 - İlgili commit: 990643ccafd9076844bc3462cfdb527b1296a15a.
 - Bu işlem tek başına bireysel görüntü işleme geliştirmesi veya öğrenci incelemesi değildir. Öğrenci katkıları ve karşılıklı incelemeler henüz doğrulanmadı.
 - Öğrencinin kendi değerlendirmesi ve sonraki commit/PR: öğrenci tarafından doldurulacak.
+
+
+## V1.1 GitHub aktarımı — 13.12.2026
+
+Mevcut ortak başlangıç paketinin vision.py, resize.py, kalibrasyon, yön, eşik ve etiket dosyaları ChatGPT yardımıyla samet-image-processing dalına aktarıldı. Kaynak kod aktarımı yeni bireysel geliştirme olarak değerlendirilmemelidir. İlgili commit'ler: 082615b022cf8a7e28b7728c6ebc88c067e38607 (vision.py), 2b0a83bfb36a2d3afe64d9aa93523a3e626cc9ec (etiketler). Öğrencinin kod ve veri doğrulaması, kendi değişiklikleri ve PR incelemesi beklenmektedir.
