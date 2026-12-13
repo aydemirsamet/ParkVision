@@ -81,3 +81,9 @@ Mevcut fark, Canny ve birleşik maskelerin karar eşiklerini yalnız geliştirme
 ## Ek doğrulama — 13 Aralık 2026
 
 Bu ek, kaynak erişim durumlarının web üzerinden doğrulanmasını, README.md teslim bağlantılarının eklenmesini ve data/cekim_kaydi_sablon.csv boş kayıt şablonunu kapsar. Canny, Liu vd. ve Pratomo vd. özetleri; Gálvez del Postigo vd. yayın sayfasının yöntem/sonuç bölümleri; PKLot yazar veri sayfası ve makale arama özeti; OpenCV morfoloji dokümantasyonu incelendi. PKLot yayıncı tam metni açılamadı. GitHub deposunun yerel klonlanması DNS erişim hatası nedeniyle başarısız oldu; güncel görüntü işleme kodu ve eşik betiği yeniden çalıştırılmadı. Öğrenci okuma, gerçek çekim ve PR incelemeleri öğrenci tarafından yapılmalıdır. Mevcut kod, etiket ve deney ölçümleri değiştirilmedi.
+
+
+## Ek oturum — 13 Aralık 2026 / teslim hazırlığı
+- Yapay zekâ katkısı: özgün Drive arşivi bağlantısı ve teslim durumuna ilişkin notlar dosyaya eklendi. Kaynak künyeleri Canny, Liu vd., Pratomo vd., PKLot ve Gálvez del Postigo vd. için web yayın/özet kayıtlarıyla tekrar karşılaştırıldı; PKLot yayın sayfasının özeti ve giriş bölümü erişilebilir. Öğrencilerin kaynakları bizzat okuduğu doğrulanmadı.
+- Öğrenci bildirimi: uygulama kendi bilgisayarlarında son kez çalıştırıldı; mevcut 101 çekimle devam edilecek. Bu bildirim yapay zekânın yürüttüğü test değildir. Yerel GitHub klonlama bu oturumda DNS nedeniyle başarısız; eşik deneyinin gerçek fotoğraflarla yürütülmesi doğrulanmadı.
+- Öğrencinin dolduracağı değerlendirme: hangi kod ve kaynaklar kontrol edildi, hangi değişiklikler yapıldı, ne öğrenildi, kontrol eden öğrenciler:
