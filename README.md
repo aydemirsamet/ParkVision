@@ -57,3 +57,18 @@ Projeyi geliştirirken [ChatGPT ve Codex’ten destek aldık](YapayZeka.md). Kod
 - **Samet Aydemir** hesabındaki kayıtlarda [ilk 100 fotoğraf](https://github.com/aydemirsamet/ParkVision/commit/32e451ac75917f69dce1911fe1ab9b978a5817dc), [son fotoğraf](https://github.com/aydemirsamet/ParkVision/commit/399860d5a11855bcd5053f2ea9a490ef999e769f), [etiket kontrol tablosu](https://github.com/aydemirsamet/ParkVision/commit/f9b57b95ff0dc3083ed511e3f8298274fd2418e1) ve [son fotoğrafın manifest kaydı](https://github.com/aydemirsamet/ParkVision/commit/894167b2ef0e38b65a10206d4447f4628e2edfa6) yer alıyor.
 - **Talha Bektaş** için [etiket kontrol tablosunun](data/etiket_kontrol.csv) `Talha_onay` sütununda 101 fotoğrafa ait onay kayıtları bulunuyor. Çekim, kod incelemesi ve Windows denemesi iki ekip üyesinin ortak çalışmasıydı.
 - **ChatGPT ve Codex** desteği [kullanım kaydında](YapayZeka.md) açıklanıyor. [Yön tespiti](https://github.com/aydemirsamet/ParkVision/commit/54f248ef68366bfca4672201cd90da113d741994), [masaüstü uygulaması ve ölçüm modülleri](https://github.com/aydemirsamet/ParkVision/commit/f8ff24024e25cf17ec159079e7f3f5e51bdd29fd) ve [uygulamadaki düzeltmeler](https://github.com/aydemirsamet/ParkVision/commit/a45cab5951280685ada37c18d8309620bd87bd60) Codex imzalı commitlerde yer alıyor.
+
+## Final teslim belgeleri
+
+- [Literatür incelemesi](Literatur.md): yayın bağlantıları ve yöntem karşılaştırması; öğrenci okuma/doğrulama kayıtları tamamlanmalıdır.
+- [Markdown proje raporu](Rapor.md): yöntemler, mevcut deney sonuçları ve sınırlılıklar.
+- [Final teslim kontrolü](docs/final_teslim_kontrol.md): bağımsız çekim ve ekip incelemesi dahil açık işler.
+- [Çekim kayıt şablonu](data/cekim_kaydi_sablon.csv): yalnız gerçek çekim bilgileriyle doldurulur.
+
+Geliştirme kümesindeki alternatif eşikleri karşılaştırmak için:
+
+```sh
+python -m tools.compare_thresholds
+```
+
+Bu komut test görüntülerini kullanmaz ve kayıtlı eşikleri değiştirmez. Sonuç dosyası `results/esik_karsilastirmasi.csv` olur. Yeni betiğin gerçek görüntüler üzerinde çalıştırılması ve çıktının kontrolü beklenmektedir.
