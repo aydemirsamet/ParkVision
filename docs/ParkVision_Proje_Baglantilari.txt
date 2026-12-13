@@ -1,0 +1,17 @@
+﻿KTO KARATAY ÜNİVERSİTESİ
+Dijital Görüntü İşleme Dersi – 2026-2027 Güz Dönemi
+
+PARKVISION – Masaüstü Otopark Doluluk Tespit Sistemi
+Proje No: 08
+
+Hazırlayanlar:
+221450081 Samet AYDEMİR
+221450052 Talha BEKTAŞ
+
+1. Google Drive – Özgün Fotoğraf Arşivi
+Profesyonel fotoğraf makinesiyle çekilen 101 özgün fotoğraf (DSC_9341.JPG – DSC_9441.JPG).
+https://drive.google.com/drive/folders/14FXvo-1EYdwsLn4JRYFYa27Zj57EDG7t?usp=sharing
+
+2. GitHub – Proje Deposu
+Kaynak kodları, veri seti, deney sonuçları ve proje dokümantasyonu.
+https://github.com/aydemirsamet/ParkVision
