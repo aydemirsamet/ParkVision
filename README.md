@@ -52,4 +52,8 @@ Projeyi geliştirirken [ChatGPT ve Codex’ten destek aldık](YapayZeka.md). Kod
 | Samet Aydemir (@aydemirsamet) | Veri seti hazırlığı, görüntü ön işleme, perspektif düzeltme ve referans görüntü farkı |
 | Talha Bektaş (@talha03bektas) | Kenar tespiti ve morfoloji deneyleri, doluluk kararı, masaüstü arayüzü ve performans değerlendirmesi |
 
-[Yapay zekâ kullanım kaydı](YapayZeka.md)
+## Katkı kayıtları
+
+- **Samet Aydemir** hesabındaki kayıtlarda [fotoğrafların depoya aktarımı](https://github.com/aydemirsamet/ParkVision/commit/399860d5a11855bcd5053f2ea9a490ef999e769f), [etiket kontrol tablosu](https://github.com/aydemirsamet/ParkVision/commit/f9b57b95ff0dc3083ed511e3f8298274fd2418e1) ve [son fotoğrafın manifest kaydı](https://github.com/aydemirsamet/ParkVision/commit/894167b2ef0e38b65a10206d4447f4628e2edfa6) yer alıyor.
+- **Talha Bektaş** için [etiket kontrol tablosunun](data/etiket_kontrol.csv) `Talha_onay` sütununda 101 fotoğrafa ait onay kayıtları bulunuyor. Çekim, kod incelemesi ve Windows denemesi iki ekip üyesinin ortak çalışmasıydı.
+- **ChatGPT ve Codex** desteği [kullanım kaydında](YapayZeka.md) açıklanıyor. [Yön tespiti](https://github.com/aydemirsamet/ParkVision/commit/54f248ef68366bfca4672201cd90da113d741994), [masaüstü uygulaması ve ölçüm modülleri](https://github.com/aydemirsamet/ParkVision/commit/f8ff24024e25cf17ec159079e7f3f5e51bdd29fd) ve [uygulamadaki düzeltmeler](https://github.com/aydemirsamet/ParkVision/commit/a45cab5951280685ada37c18d8309620bd87bd60) Codex imzalı commitlerde yer alıyor.
