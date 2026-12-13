@@ -26,3 +26,7 @@ python -m tools.verify
 python main.py --evaluate
 python -m unittest discover -s tests
 ```
+
+## Ekibin son bildirimi
+
+Öğrenci, uygulamanın kendi bilgisayarlarında son kez çalıştırıldığını ve mevcut fiziksel fotoğraf setiyle devam edileceğini bildirdi. Yeni fotoğraf istenmeyecek; üç koşulun her düzen için belgelendirilmesi ve bağımsız yeni çekim oturumu doğrulanmamış sınırlılıklar olarak kalır. Yeni eşik taramasının çalıştırıldığı ya da 20 otomatik testin bu son oturumda geçtiği ayrıca doğrulanmadı. 23 sayfalık PDF rapor ekip tarafından ayrıca hazırlanmıştır; Rapor.md bu raporun depo içindeki özetidir.
