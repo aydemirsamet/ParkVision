@@ -1,16 +1,20 @@
 # ParkVision veri seti
 
-Fiziksel otopark maketinde çekilen 101 kaynak JPG: DSC_9341.JPG–DSC_9441.JPG. Altı park alanı (P1–P6) için boş/dolu etiketleri kullanılır.
+Fiziksel otopark maketinde çekilen 101 kaynak JPG: DSC_9341.JPG–DSC_9441.JPG. Altı park alanı (P1–P6) için boş (0) ve dolu (1) etiketleri kullanılır.
 
-- Kaynak fotoğraflar: yaklaşık 420 MB; orijinal arşiv ekip tarafından Google Drive'da saklanır.
-- Çalışma kopyaları: V1.1 teslim paketindeki data/raw/ (uzun kenar en fazla 1500 piksel).
-- data/labels.csv: P1–P6, düzen ve geliştirme/test ayrımı.
-- data/manifest.csv: kaynak ve çalışma kopyalarının dosya eşlemesi ve hash kayıtları.
-- Aynı doluluk düzenine ait görüntüler geliştirme ve test arasında bölünmez. Mevcut ayrım 72 geliştirme / 29 test.
-- Bu dalda fotoğraflar ve CSV dosyaları henüz yüklenmemiştir.
+## Dosya yapısı
 
-## İnceleme görevi
+- Orijinal fotoğraflar: yaklaşık 420 MB.
+- `data/raw/`: analizde kullanılan çalışma kopyaları.
+- `data/labels.csv`: P1–P6 etiketleri, doluluk düzenleri ve geliştirme/test ayrımı.
+- `data/manifest.csv`: kaynak ve çalışma kopyalarının dosya eşlemesi ve hash kayıtları.
 
-Samet: görüntü hizalama, perspektif düzeltme, ROI ve etiket kontrolü. Talha: karşılıklı etiket incelemesi ve doluluk analizi. Öğrencilerin kendi testleri ve gerçek değişiklikleri PR ile belgelenecektir. Her düzenin üç farklı koşulu ve bağımsız çekim oturumu ayrıca doğrulanmalıdır.
+## Veri ayrımı
 
-Bu belge mevcut V1.1 paketinden hareketle ChatGPT tarafından hazırlanıp yüklenmiştir; tek başına öğrenci tarafından gerçekleştirilmiş bireysel yazılım katkısı olarak beyan edilmez. Orijinal fotoğrafların erişim bağlantısı, ekip paylaşım izinlerini ve kişisel içerik/EXIF bilgilerini kontrol ettikten sonra eklenmelidir.
+Aynı doluluk düzenine ait fotoğraflar farklı kümelere dağıtılmaz. Mevcut deney planı 72 geliştirme ve 29 test görüntüsünden oluşmaktadır.
+
+## Kontrol ve teslim durumu
+
+Fotoğraflar ve CSV dosyaları henüz bu dala yüklenmemiştir. Orijinal fotoğrafların erişimi, etiketlerin öğrenci kontrolü ve çekim koşulları teslim öncesi doğrulanmalıdır.
+
+Geliştirme ve araç kullanım kayıtları için [YapayZeka.md](../YapayZeka.md) dosyasına bakınız.
