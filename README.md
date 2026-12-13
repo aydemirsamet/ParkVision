@@ -71,4 +71,4 @@ Geliştirme kümesindeki alternatif eşikleri karşılaştırmak için:
 python -m tools.compare_thresholds
 ```
 
-Bu komut test görüntülerini kullanmaz ve kayıtlı eşikleri değiştirmez. Sonuç dosyası `results/esik_karsilastirmasi.csv` olur. Ekip eşik taramasını yerel bilgisayarda çalıştırdığını bildirmiştir; CSV çıktısı depoya eklenmemiştir.
+Bu komut test görüntülerini kullanmaz ve kayıtlı eşikleri değiştirmez. Sonuç dosyası `results/esik_karsilastirmasi.csv` olur. Ekibin son çalışma bildirimine göre eşik taraması yerel bilgisayarda tamamlanmıştır. Deney kayıtlarına ilişkin ayrıntılar [teslim notlarında](docs/final_teslim_kontrol.md) yer almaktadır.
