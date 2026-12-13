@@ -62,7 +62,7 @@ Mevcut fark, Canny ve birleşik maskelerin karar eşiklerini yalnız geliştirme
 | Kaynak veya arama | Yapılan işlem | Erişim ve doğrulama | Literatur.md katkısı |
 |---|---|---|---|
 | Canny (1986), Liu vd. (2013), Pratomo vd. (2021) | Kenar/fark tabanlı yöntemleri araştırma | Yayın/künye ve özet okundu | Taslak satırlar eklendi |
-| PKLot (2015) | Veri ve genelleme sınırlılığı | Özet ve giriş bölümü okundu | Eklendi; SVM kullanılmıyor |
+| PKLot (2015) | Veri ve genelleme sınırlılığı | Makale arama özeti ve yazar veri seti sayfası incelendi; yayıncı tam metni açılamadı | Eklendi; öğrenilen sınıflandırıcı kullanılmıyor |
 | Gálvez del Postigo vd. (2015) | Arka plan farkı ve çizgi ihlali | Yayın sayfasında yöntem ve sonuç bölümleri incelendi | Eklendi |
 | OpenCV morfoloji | Teknik referans | Dokümantasyon arama sonucu incelendi | Eklendi |
 
@@ -76,3 +76,8 @@ Mevcut fark, Canny ve birleşik maskelerin karar eşiklerini yalnız geliştirme
 - Yapay zekânın kaynak bilgisi veya yorumunda hangi düzeltmeleri yaptık?
 - Bu oturumda ne öğrendik?
 - Kaydı kontrol eden öğrenciler:
+
+
+## Ek doğrulama — 13 Aralık 2026
+
+Bu ek, kaynak erişim durumlarının web üzerinden doğrulanmasını, README.md teslim bağlantılarının eklenmesini ve data/cekim_kaydi_sablon.csv boş kayıt şablonunu kapsar. Canny, Liu vd. ve Pratomo vd. özetleri; Gálvez del Postigo vd. yayın sayfasının yöntem/sonuç bölümleri; PKLot yazar veri sayfası ve makale arama özeti; OpenCV morfoloji dokümantasyonu incelendi. PKLot yayıncı tam metni açılamadı. GitHub deposunun yerel klonlanması DNS erişim hatası nedeniyle başarısız oldu; güncel görüntü işleme kodu ve eşik betiği yeniden çalıştırılmadı. Öğrenci okuma, gerçek çekim ve PR incelemeleri öğrenci tarafından yapılmalıdır. Mevcut kod, etiket ve deney ölçümleri değiştirilmedi.
