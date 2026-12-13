@@ -1,0 +1,10 @@
+{
+  "reference": "DSC_9346.JPG",
+  "thresholds": {
+    "difference": 0.06,
+    "edge": 0.02,
+    "hybrid": 0.125
+  },
+  "selected": "hybrid",
+  "threshold_selection": "dev macro F1; tie lower MAE then higher threshold"
+}

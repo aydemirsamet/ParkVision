@@ -1,0 +1,30 @@
+# Projede yapay zekâ kullanımı
+
+13 Aralık 2026 · ChatGPT (GPT-6.2) ve Codex
+
+Maket fotoğraflarını ekip olarak çektik. Verileri düzenlerken, etiketleri kontrol ederken ve OpenCV kodlarını hazırlarken ChatGPT’den yardım aldık. Arayüz, deneyler, kaynak taraması ve proje metinlerinde de bu araçtan yararlandık. Kaynak taraması erişilebilen bibliyografik kayıtlar, özetler ve metin parçalarıyla sınırlıydı.
+
+Park yerlerinin doluluğunu Python ve OpenCV ile hesaplıyoruz. Program çalışırken bir yapay zekâ modeli kullanmıyor.
+
+## Deneyler ve dosyalar
+
+V1.1 için önceki kayıtta altı otomatik test ve bir komut satırı örneği yer alıyor. Ayrıca 101 fotoğraftaki 606 etiket araç desteğiyle gözden geçirildi.
+
+Codex, [doğrulama betiğini](tools/verify.py) yazıp Samet’in dalında çalıştırdı. [Sonuçları ve örnek görüntüleri](results/samet/README.md) depoya ekledi ve Markdown dosyalarını düzenledi. Bu çalışmada Windows arayüzü ve canlı kamera denenmedi.
+
+## GitHub kayıtları
+
+ChatGPT desteğiyle depoya aktarılan ilk dosyalar
+
+- Görüntü işleme: `082615b022cf8a7e28b7728c6ebc88c067e38607`
+- Veri etiketleri: `2b0a83bfb36a2d3afe64d9aa93523a3e626cc9ec`
+
+Codex’in yaptığı kontroller otomatik. Bireysel katkılar ve ekip içi incelemeler için GitHub’daki commit ve PR kayıtları esas alınır.
+
+## Görüntü yönü
+
+Codex, otomatik yön seçimi için Sobel tabanlı değişikliği ve [yön testlerini](tests/test_orientation.py) hazırladı. DSC_9343 fotoğrafındaki başlığın konumunu kontrol ederek iki dosyadaki yön kaydını düzeltti ve deneyi tekrar çalıştırdı.
+
+## Park alanlarının koordinat kontrolü
+
+Ekip her iki baskıyı kullandığını ve ilk 60–70 karenin A3 olduğunu belirtti. Codex bu bilgiye göre [koordinat kontrolünü](results/samet/koordinatlar/README.md), ölçüm betiğini ve testleri hazırladı. Son 31 karenin A4 olduğu varsayımı raporda ayrıca belirtildi.
