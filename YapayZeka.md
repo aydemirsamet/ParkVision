@@ -20,3 +20,7 @@ ChatGPT desteğiyle depoya aktarılan ilk dosyalar
 - Veri etiketleri: `2b0a83bfb36a2d3afe64d9aa93523a3e626cc9ec`
 
 Codex’in yaptığı kontroller otomatik. Bireysel katkılar ve ekip içi incelemeler için GitHub’daki commit ve PR kayıtları esas alınır.
+
+## Görüntü yönü
+
+Codex, otomatik yön seçimi için Sobel tabanlı değişikliği ve [yön testlerini](tests/test_orientation.py) hazırladı. DSC_9343 fotoğrafındaki başlığın konumunu kontrol ederek iki dosyadaki yön kaydını düzeltti ve deneyi tekrar çalıştırdı.

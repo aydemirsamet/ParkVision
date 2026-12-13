@@ -53,19 +53,23 @@ def find_page(im):
     return order_corners(q)/np.array([ww,hh],np.float32)
 
 def detect_orientation(warp):
-    """Başlık yazısının daha yoğun olduğu dış kenarı belirle (OCR kullanılmaz)."""
-    g=cv2.cvtColor(warp,cv2.COLOR_BGR2GRAY)
-    def ink(part):
-        # Metin koyu, kağıt açık; küçük koyu ayrıntıları ölç.
-        bg=cv2.GaussianBlur(part,(0,0),5)
-        return np.maximum(bg.astype(float)-part,0).sum()
-    y0,y1=int(.30*H),int(.70*H)
-    left=ink(g[y0:y1,8:round(.072*W)])
-    right=ink(g[y0:y1,round(.928*W):W-8])
-    return "left" if left>right else "right"
+    """Dikey PARKVISION yazısının bulunduğu kenarı seç."""
+    gray = cv2.cvtColor(warp, cv2.COLOR_BGR2GRAY)
+
+    def title_score(image):
+        # Harfler boyunca parlaklık sık değişir. En belirgin 10 sütunu al.
+        strip = image[240:354, 750:830]
+        gradient = cv2.Sobel(strip, cv2.CV_32F, 0, 1)
+        return np.sort(np.abs(gradient).sum(axis=0))[-10:].sum()
+
+    left = title_score(gray[::-1, ::-1])
+    right = title_score(gray)
+    return "left" if left > right else "right"
 
 def rectify(im,corners=None,orientation="auto"):
     """Normalize edilmiş 4 köşeden homografi; yön elle veya otomatik."""
+    if orientation not in ("left", "right", "auto"):
+        raise ValueError("Yön left, right veya auto olmalı.")
     q=find_page(im) if corners is None else np.asarray(corners,np.float32)
     if q.shape!=(4,2) or not np.isfinite(q).all() or cv2.contourArea(q)<.025:
         raise ValueError("Geçersiz dört köşe.")

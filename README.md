@@ -25,6 +25,8 @@ Betik önce [veri setini](data/README.md) kontrol eder. Ardından üç yöntemi 
 
 ## Görev dağılımı
 
+Maketin 101 fotoğrafını ekip olarak çektik. [Etiket kontrol tablosunda](data/etiket_kontrol.csv) her fotoğraf için Samet ve Talha’nın onay kayıtları bulunuyor.
+
 | Ekip üyesi | Sorumluluk alanı |
 |---|---|
 | Samet Aydemir (@aydemirsamet) | Veri seti hazırlığı, görüntü ön işleme, perspektif düzeltme ve referans görüntü farkı |

@@ -30,3 +30,11 @@ S
 ## Dosya kontrolü
 
 101 JPG dosyasının boyutu ve SHA-256 özeti [manifestteki](../../data/manifest.csv) `package_bytes` ve `package_sha256` alanlarıyla eşleşti. DSC_9441.JPG için kaynak ve paket aynı dosya (4.145.965 bayt). Kalan 100 özgün dosya depoda bulunmadığından kaynak özetleri ayrıca doğrulanamadı. 606 etiket kontrol tablosuyla uyumlu. Aynı doluluk düzeni iki kümeye dağılmıyor.
+
+## Fotoğraf ters gelirse ne oluyor?
+
+İlk yöntemde 101 fotoğrafın 52’sinde otomatik yön ile kayıtlı yön farklıydı. Yeni yöntem, iki kenarda harflerin oluşturduğu parlaklık değişimlerini Sobel filtresiyle ölçüyor. PARKVISION yazısı soldaysa görüntüyü 180 derece döndürüyor. Ölçüm bölgeleri 840 × 594 piksele düzeltilmiş bu makete göre seçildi.
+
+[DSC_9343](../../data/raw/DSC_9343.JPG) fotoğrafında başlık solda olmasına rağmen kayıtta sağ yazıyordu. Yön kaydı düzeltildi. Altı yer de boş olduğu için doluluk etiketi aynı kaldı.
+
+Proje kökünde `python -m unittest discover -s tests` komutuyla yönü ayrıca kontrol edebilirsiniz. Düzeltilmiş yön kayıtlarıyla 101 fotoğrafın tamamı eşleşti. Test ayrıca hizalanmış kareleri ters çevirip başlığın solda bulunduğunu kontrol ediyor. Bu sonuç aynı veri setindeki tutarlılığı gösteriyor. Farklı maketlerde ve canlı kamerada başarı henüz ölçülmedi.
