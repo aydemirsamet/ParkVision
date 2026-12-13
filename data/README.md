@@ -34,3 +34,7 @@ Depodaki dosyalar doğrudan kullanılabilir. Özgünlerden ayrıca kopya üretme
 ```sh
 python tools/resize.py data/raw_original data/resized
 ```
+
+## Özgün çekim arşivi
+
+[Google Drive — DSC_9341.JPG–DSC_9441.JPG (101 özgün fotoğraf)](https://drive.google.com/drive/folders/14FXvo-1EYdwsLn4JRYFYa27Zj57EDG7t?usp=sharing). Bağlantı ekip tarafından verilen proje bağlantıları belgesinden alınmıştır. Teslimden önce öğretim elemanının erişimini kontrol edin.
