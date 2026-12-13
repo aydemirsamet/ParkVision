@@ -23,3 +23,7 @@ Başlangıç kodları ve veri kayıtlarının depoya aktarımında ChatGPT deste
 - Veri etiketleri: `2b0a83bfb36a2d3afe64d9aa93523a3e626cc9ec`
 
 Bireysel geliştirme ve ekip içi kod incelemeleri ilgili commit ve pull request kayıtları üzerinden belgelenir.
+
+## Samet dalının doğrulanması
+
+Codex, tools/verify.py betiğini hazırladı, depodaki görüntülerle çalıştırdı ve sonuçları results/samet altında belgeledi. Bu otomatik çalışma ekip arkadaşının kod incelemesi veya öğrencinin bağımsız katkısı olarak sayılmamalıdır.

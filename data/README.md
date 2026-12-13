@@ -12,9 +12,9 @@ Fiziksel otopark maketinden elde edilen 101 JPG fotoğrafı (DSC_9341.JPG–DSC_
 
 ## Klasör ve dosya düzeni
 
-- `raw/`: çalışma fotoğrafları (uzun kenar en fazla 1500 piksel, JPEG kalite 92).
+- `raw/`: 100 çalışma kopyası (1500 × 994) ve özgün boyutunda DSC_9441.JPG (4928 × 3264).
 - `raw_original/`: orijinal fotoğraflar için yerel klasör.
-- `sample/`: örnek görüntüler.
+- [Örnek çıktılar](../results/samet/)
 - `labels.csv`: park alanı etiketleri ve veri ayrımı.
 - `calibration.json`: referans görüntülerin köşe koordinatları.
 - `orientation.json`: görüntü yönleri.
@@ -23,10 +23,10 @@ Fiziksel otopark maketinden elde edilen 101 JPG fotoğrafı (DSC_9341.JPG–DSC_
 
 ## Görüntü hazırlama
 
-Proje ana dizininden:
+Depodaki dosyalar doğrudan kullanılabilir. Özgünlerden ayrıca kopya üretmek için ayrı bir hedef seçin. Yeniden kodlama dosya özetlerini değiştirebilir.
 
 ```sh
-python tools/resize.py data/raw_original data/raw
+python tools/resize.py data/raw_original data/resized
 ```
 
 ## Etiketleme ve veri ayrımı

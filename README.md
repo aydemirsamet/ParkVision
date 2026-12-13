@@ -35,3 +35,8 @@ python -m pip install -r requirements.txt
 | Talha Bektaş (@talha03bektas) | Kenar tespiti ve morfoloji deneyleri, doluluk kararı, masaüstü arayüzü ve performans değerlendirmesi |
 
 İş bölümü, ortak proje deposunda ayrı çalışma dalları ve karşılıklı kod incelemesi üzerinden yürütülür. Tabloda görev dağılımı yer almaktadır; bireysel uygulama katkıları ilgili commit ve pull request kayıtlarıyla belgelenir.
+
+## Veri ve görüntü işleme kontrolü
+
+Kurulumdan sonra proje kökünde `python -m tools.verify` çalıştırın.
+[Deney sonuçları ve örnek görüntüler](results/samet/README.md)
