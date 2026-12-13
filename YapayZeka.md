@@ -13,7 +13,7 @@ Uygulama perspektif dönüşümü, renk uzayı dönüşümü, arka plan farkı, 
 
 V1.1 paketinde 72 geliştirme ve 29 test görüntüsüyle yürütülen deneyde birleşik yöntem 173/174 doğru karar, 0,9912 F1 ve 0,0345 MAE sonucunu vermiştir. Altı otomatik test ve CLI örneği çalıştırılmıştır; Windows arayüzü ve canlı kamera bu testlerin kapsamında değildir.
 
-101 fotoğrafın 606 etiketi araç desteğiyle tekrar incelenmiştir. Samet, proje dosyalarının tamamını ayrıca kontrol ettiğini belirtmiştir (13.12.2026). Literatür desteği bibliyografik kayıtlar ve erişilebilen özet/metin parçalarına dayanmaktadır.
+101 fotoğrafın 606 etiketi araç desteğiyle tekrar incelenmiştir. Literatür desteği bibliyografik kayıtlar ve erişilebilen özet/metin parçalarına dayanmaktadır.
 
 ## GitHub aktarımı
 
