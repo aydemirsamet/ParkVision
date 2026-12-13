@@ -1,10 +1,6 @@
-# ParkVision · Görüntü işleme deneyi
+# Üç yöntemin karşılaştırması
 
-101 JPG dosyasının boyutu ve SHA-256 özeti manifestteki package alanlarıyla eşleşti. DSC_9441.JPG için kaynak ve paket aynı dosya (4.145.965 bayt). Kalan 100 özgün dosya depoda bulunmadığından kaynak özetleri ayrıca doğrulanamadı. 606 etiket kontrol tablosuyla uyumlu. Aynı doluluk düzeni iki kümeye dağılmıyor.
-
-## Deney düzeni
-
-Proje kökünde `python -m pip install -r requirements.txt` ve ardından `python -m tools.verify` çalıştırın. Betik iki kare için kayıtlı köşeleri, diğer 99 kare için otomatik köşe tespitini ve tüm karelerde kayıtlı yönü kullanır. Görüntüler 840 × 594 piksele hizalanır. Boş referans DSC_9346.JPG geliştirme kümesindedir. Eşikler config.json dosyasından alındı ve test sonuçlarına göre değiştirilmedi.
+Geliştirme kümesinde en az hatayı birleşik yöntem yaptı. Test kümesinde ise arka plan farkı ve kenar yöntemi bütün alanları doğru buldu. Aradaki fark tek bir park yerinden kaynaklanıyor.
 
 | Yöntem | Eşik | Geliştirme doğrusu | Test doğrusu | Test makro F1 | Test MAE |
 |---|---:|---:|---:|---:|---:|
@@ -18,12 +14,19 @@ Makro F1, P1–P6 için ayrı hesaplanan dolu sınıfı F1 değerlerinin ortalam
 
 ![Doğru tahmin](dogru/DSC_9405.JPG)
 
-DSC_9405 için birleşik yöntem altı alanı da doğru belirledi. [Gri görüntü](dogru/gray.png) · [Arka plan farkı](dogru/difference.png)
+DSC_9405 karesinde P2 ve P6 dolu. Birleşik yöntemin tahmini de etiketteki gibi `010001`. [Gri görüntü](dogru/gray.png) · [Arka plan farkı](dogru/difference.png)
 
 ![P2 hatası](hata/DSC_9435.JPG)
 
-DSC_9435 karesinde araç çizgiyi aşıyor. Etikete göre P2 dolu olmalıydı. Birleşik yöntem 110011 yerine 100011 üretti. Bu tek kaçırma 29 karede toplam bir alanlık sayım hatası yarattı. Arka plan farkı bu karede P2’yi doğru belirledi.
+DSC_9435 karesinde araç çizgiyi aşıyor. Etikete göre P2 dolu olmalıydı. Birleşik yöntem `110011` yerine `100011` üretti. Bu tek kaçırma 29 karede toplam bir alanlık sayım hatası yarattı. Arka plan farkı bu karede P2’yi doğru belirledi.
 
 [Arka plan farkı](hata/difference.png) · [Yeni kenarlar](hata/edges.png) · [Birleşik maske](hata/hybrid.png)
 
-Sonuçlar bu maket ve kayıtlı yönler için geçerlidir. Otomatik yön seçimi, canlı kamera ve arayüz sınanmadı.
+## Deneyi tekrarlama
+
+Proje kökünde `python -m pip install -r requirements.txt` ve ardından `python -m tools.verify` çalıştırın. Betik iki kare için kayıtlı köşeleri, diğer 99 kare için otomatik köşe tespitini ve tüm karelerde kayıtlı yönü kullanır. Görüntüler 840 × 594 piksele hizalanır. Boş referans DSC_9346.JPG geliştirme kümesindedir. Eşikler config.json dosyasından alındı ve test sonuçlarına göre değiştirilmedi.
+
+S
+## Dosya kontrolü
+
+101 JPG dosyasının boyutu ve SHA-256 özeti [manifestteki](../../data/manifest.csv) `package_bytes` ve `package_sha256` alanlarıyla eşleşti. DSC_9441.JPG için kaynak ve paket aynı dosya (4.145.965 bayt). Kalan 100 özgün dosya depoda bulunmadığından kaynak özetleri ayrıca doğrulanamadı. 606 etiket kontrol tablosuyla uyumlu. Aynı doluluk düzeni iki kümeye dağılmıyor.

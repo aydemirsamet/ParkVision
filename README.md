@@ -1,42 +1,33 @@
 # ParkVision
 
-Python ve OpenCV ile geliştirilen masaüstü otopark doluluk tespit sistemi. Dijital Görüntü İşleme dersi kapsamında fiziksel maket üzerindeki altı park alanının doluluk durumunun belirlenmesi amaçlanmaktadır.
+Dijital Görüntü İşleme dersi için altı park yeri olan bir otopark maketi hazırladık. Amacımız, bir fotoğrafa bakarak hangi yerlerin boş olduğunu bulmak. Örneğin bir araç çizgiyi aşıp iki park yerini de kapatıyorsa iki yeri de dolu sayıyoruz.
 
-## Yöntem
+![P2 ve P6 dolu, diğer dört yer boş](results/samet/dogru/DSC_9405.JPG)
 
-Görüntü hizalama ve perspektif dönüşümü, Lab renk uzayı, Gaussian filtreleme, referans görüntü farkı, Canny kenar tespiti ve morfolojik işlemler. Doluluk tespiti klasik görüntü işleme yöntemlerine dayanır; eğitilmiş model kullanılmaz.
+## Fotoğraftan doluluk bilgisine
 
-## Veri seti
+Fotoğrafları farklı açılardan çektiğimiz için aynı park yeri her karede aynı konuma denk gelmiyor. [Görüntü işleme kodu](src/vision.py) önce maketin dört köşesini kullanarak görüntüyü üstten görünecek şekilde düzeltiyor. Böylece her karede aynı altı bölgeyi karşılaştırabiliyoruz.
 
-101 maket fotoğrafı, 606 park alanı etiketi ve 35 farklı doluluk düzeni. Geliştirme kümesi 72, test kümesi 29 fotoğraftan oluşur. Veri biçimi ve hazırlama komutları için [veri seti açıklaması](data/README.md) bölümüne bakınız.
+Boş otopark fotoğrafını referans aldık. Bir yöntem her bölgedeki parlaklık farkını, diğeri Canny ile bulunan yeni kenarları ölçüyor. Birleşik yöntem renk değişimini de hesaba katıyor. Her yöntem kendi eşiğine göre altı ayrı karar veriyor.
 
-## Kurulum
+## Deneyi çalıştırma
+
+Python 3.12 ile proje klasöründe şu komutları çalıştırabilirsiniz.
 
 ```sh
 python -m pip install -r requirements.txt
+python -m tools.verify
 ```
 
-## Çalışma dalı
+Betik önce [veri setini](data/README.md) kontrol eder. Ardından üç yöntemi 101 fotoğrafta çalıştırır ve [karar tablosunu](results/samet/kararlar.csv) yeniden oluşturur.
 
-`samet-image-processing`: görüntü ön işleme ve veri hazırlama bileşenleri.
+29 test fotoğrafında arka plan farkı ve kenar yöntemi 174 alanın tamamını doğru sınıflandırdı. Birleşik yöntem bir alanı kaçırdı. [Deney raporunda](results/samet/README.md) bu fotoğrafı ve işlem adımlarını görebilirsiniz.
 
-| Konum | İçerik |
-|---|---|
-| src/vision.py | Görüntü işleme fonksiyonları |
-| tools/resize.py | Görüntü boyutlandırma |
-| data/ | Etiketler ve yapılandırma |
-| requirements.txt | Python bağımlılıkları |
-
-## Proje ekibi
+## Görev dağılımı
 
 | Ekip üyesi | Sorumluluk alanı |
 |---|---|
 | Samet Aydemir (@aydemirsamet) | Veri seti hazırlığı, görüntü ön işleme, perspektif düzeltme ve referans görüntü farkı |
 | Talha Bektaş (@talha03bektas) | Kenar tespiti ve morfoloji deneyleri, doluluk kararı, masaüstü arayüzü ve performans değerlendirmesi |
 
-İş bölümü, ortak proje deposunda ayrı çalışma dalları ve karşılıklı kod incelemesi üzerinden yürütülür. Tabloda görev dağılımı yer almaktadır; bireysel uygulama katkıları ilgili commit ve pull request kayıtlarıyla belgelenir.
-
-## Veri ve görüntü işleme kontrolü
-
-Kurulumdan sonra proje kökünde `python -m tools.verify` çalıştırın.
-[Deney sonuçları ve örnek görüntüler](results/samet/README.md)
+[Yapay zekâ kullanım kaydı](YapayZeka.md)

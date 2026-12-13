@@ -1,6 +1,6 @@
-# ParkVision veri seti
+# ParkVision fotoğrafları ve etiketleri
 
-Fiziksel otopark maketinden elde edilen 101 JPG fotoğrafı (DSC_9341.JPG–DSC_9441.JPG). Her görüntü P1–P6 olmak üzere altı park alanı için 0 (boş) veya 1 (dolu) etiketi içerir.
+Maket üzerinde 35 farklı doluluk düzeni oluşturduk. Aynı düzenin farklı açılardan çekilmiş fotoğraflarını aynı kümede tuttuk. Böylece geliştirme aşamasında gördüğümüz bir düzen test kümesine tekrar girmedi.
 
 | Veri | Sayı |
 |---|---:|
@@ -9,6 +9,12 @@ Fiziksel otopark maketinden elde edilen 101 JPG fotoğrafı (DSC_9341.JPG–DSC_
 | Doluluk düzeni | 35 |
 | Geliştirme fotoğrafı | 72 |
 | Test fotoğrafı | 29 |
+
+## Etiketler nasıl okunur?
+
+PARKVISION yazısı sağdayken sağ sütundaki yerleri yukarıdan aşağıya P1, P2, P3 olarak numaralandırdık. Solda aynı sırayla P4, P5, P6 var. Boş yerleri `0`, dolu yerleri `1` ile gösterdik. Bir araç iki yeri de kullanılamaz hâle getiriyorsa ikisini de dolu işaretledik.
+
+Örneğin [DSC_9405.JPG](raw/DSC_9405.JPG) için [labels.csv](labels.csv) dosyasındaki `010001` kaydı P2 ve P6’nın dolu olduğunu gösteriyor. [Etiket kontrol tablosunda](etiket_kontrol.csv) aynı fotoğrafın kontrol ve onay kayıtları bulunuyor.
 
 ## Klasör ve dosya düzeni
 
@@ -28,9 +34,3 @@ Depodaki dosyalar doğrudan kullanılabilir. Özgünlerden ayrıca kopya üretme
 ```sh
 python tools/resize.py data/raw_original data/resized
 ```
-
-## Etiketleme ve veri ayrımı
-
-Başlık sağdayken P1–P3 sağda, P4–P6 soldadır. İki park alanının kullanımını engelleyen araç her iki alanı dolu hale getirir. Aynı doluluk düzenine ait fotoğraflar tek kümede tutulur. DSC_9346.JPG referans görüntüsüdür.
-
-Çalıştırma için çalışma fotoğrafları `data/raw/` dizinine yerleştirilir. Dosya adları etiket tablosuyla aynı olmalıdır.
