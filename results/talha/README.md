@@ -2,6 +2,10 @@
 
 29 test fotoğrafının her birinde altı alan var. Arka plan farkı ve kenar yöntemi 174 kararın hepsinde etiketle eşleşti. Birleşik yöntem, DSC_9435 karesinde P2’yi boş saydı. Sonuçlar bu maketin fotoğraflarıyla sınırlı.
 
+## Bilgisayardaki deneme ile otomatik ölçüm
+
+Windows’ta 101 fotoğrafı birlikte gözden geçirirken sonuçlarda hata fark etmedik. Bu denemede kullandığımız yöntem ve eşikler için ayrı bir kayıt yok. [Otomatik ölçüm tablosunda](predictions.csv) ise birleşik yöntem, geliştirme kümesinde DSC_9401’de P5’i dolu, test kümesinde DSC_9435’te P2’yi boş saydı. Etiketlere göre P5 boş, P2 doluydu. Böylece 101 fotoğraftaki 606 alan kararının 604’ü etiketle eşleşti.
+
 ## Test sonuçları
 
 | Yöntem | Eşik | Doğruluk | Kesinlik | Duyarlılık | F1 | Makro F1 | MAE |

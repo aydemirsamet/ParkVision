@@ -41,7 +41,9 @@ python -m unittest discover -s tests
 
 Samet ve Talha olarak otopark maketinin 101 fotoğrafını profesyonel bir fotoğraf makinesiyle birlikte çektik. Fotoğrafları Google Drive’a yükledik. [Etiket kontrol tablosunda](data/etiket_kontrol.csv) her fotoğraf için ikimizin de onayı yer alıyor.
 
-Kodları birlikte inceleyip uygulamayı çalıştırdık. Denediğimiz sırada programın çalışmasında bir sorunla karşılaşmadık. Park yerlerinin ne kadar doğru tespit edildiğini ise [deney sonuçlarında](results/talha/README.md) ayrı değerlendirdik.
+Projeyi geliştirirken [ChatGPT ve Codex’ten destek aldık](YapayZeka.md). Kodları birlikte inceledik. Windows’ta [ParkVision.bat](ParkVision.bat) dosyasını çalıştırıp 101 fotoğrafın tamamını kendi bilgisayarımızda birlikte denedik. Ekranda gördüğümüz sonuçları kontrol ederken bir hata fark etmedik.
+
+[Otomatik deneyde](results/talha/README.md) her park alanının tahmini kayıtlı etiketle ayrı ayrı karşılaştırıldı. Birleşik yöntemde iki alanın tahmini etiketten farklı çıktı.
 
 ## Görev dağılımı
 
