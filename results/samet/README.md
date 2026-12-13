@@ -38,3 +38,7 @@ S
 [DSC_9343](../../data/raw/DSC_9343.JPG) fotoğrafında başlık solda olmasına rağmen kayıtta sağ yazıyordu. Yön kaydı düzeltildi. Altı yer de boş olduğu için doluluk etiketi aynı kaldı.
 
 Proje kökünde `python -m unittest discover -s tests` komutuyla yönü ayrıca kontrol edebilirsiniz. Düzeltilmiş yön kayıtlarıyla 101 fotoğrafın tamamı eşleşti. Test ayrıca hizalanmış kareleri ters çevirip başlığın solda bulunduğunu kontrol ediyor. Bu sonuç aynı veri setindeki tutarlılığı gösteriyor. Farklı maketlerde ve canlı kamerada başarı henüz ölçülmedi.
+
+## Park kutuları çizgilere denk geliyor mu?
+
+[A3 ve A4 koordinat kontrolü](koordinatlar/README.md) sabit kutuları baskıdaki çizgilerle karşılaştırıyor. DSC_9347’deki P3 kayması, doğru doluluk kararının tek başına hizalamayı doğrulamaya yetmediğini gösteriyor.

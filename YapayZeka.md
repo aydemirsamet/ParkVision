@@ -24,3 +24,7 @@ Codex’in yaptığı kontroller otomatik. Bireysel katkılar ve ekip içi incel
 ## Görüntü yönü
 
 Codex, otomatik yön seçimi için Sobel tabanlı değişikliği ve [yön testlerini](tests/test_orientation.py) hazırladı. DSC_9343 fotoğrafındaki başlığın konumunu kontrol ederek iki dosyadaki yön kaydını düzeltti ve deneyi tekrar çalıştırdı.
+
+## Park alanlarının koordinat kontrolü
+
+Ekip her iki baskıyı kullandığını ve ilk 60–70 karenin A3 olduğunu belirtti. Codex bu bilgiye göre [koordinat kontrolünü](results/samet/koordinatlar/README.md), ölçüm betiğini ve testleri hazırladı. Son 31 karenin A4 olduğu varsayımı raporda ayrıca belirtildi.
