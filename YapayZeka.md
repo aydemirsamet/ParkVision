@@ -23,7 +23,7 @@ Codex’in yaptığı kontroller otomatik. Bireysel katkılar ve ekip içi incel
 
 ## Görüntü yönü
 
-Codex, otomatik yön seçimi için Sobel tabanlı değişikliği ve [yön testlerini](tests/test_orientation.py) hazırladı. DSC_9343 fotoğrafındaki başlığın konumunu kontrol ederek iki dosyadaki yön kaydını düzeltti ve deneyi tekrar çalıştırdı.
+Codex, otomatik yön seçimi için Sobel tabanlı değişikliği ve [yön testlerini](tests/test_orientation.py) hazırladı. DSC_9343 fotoğrafındaki başlığın konumunu kontrol ederek iki dosyadaki yön kaydını düzeltti.
 
 ## Park alanlarının koordinat kontrolü
 
