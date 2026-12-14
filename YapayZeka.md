@@ -140,3 +140,11 @@ Bu oturumda literatür taramasına katkı sağlanmadı.
 - Yapay zekânın kaynak bilgisi veya yorumunda hangi düzeltmeleri yaptık? Bu oturumda kaynak önerilmedi.
 - Bu oturumda ne öğrendik? Dijital görüntü işlemeyle neler yapılabileceğini ve görüntü işleme yazılımlarının hayatımızda önemli bir yer tuttuğunu öğrendim.
 - Kaydı kontrol eden öğrenciler: Talha Bektaş ve Samet Aydemir (ayrıntılı kontrolü Samet yaptı).
+
+## Ek öğrenci bildirimi — 14 Aralık 2026
+
+Samet Aydemir ve Talha Bektaş adına Samet'in ilettiği öğrenci beyanı:
+
+> Kaynakları beraber okuduk, doğruladık.
+
+Bu bildirim Literatur.md dosyasındaki kaynakların ekip tarafından okunması ve doğrulanmasıyla ilgilidir. Önceki oturum kayıtları korunmuştur. Yapay zekâ bu oturumda öğrencinin ilettiği beyanı dosyaya eklemiştir; kaynakları yeniden incelememiş veya yeni bir deney yürütmemiştir.
