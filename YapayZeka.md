@@ -100,3 +100,43 @@ Bu ek, kaynak erişim durumlarının web üzerinden doğrulanmasını, README.md
 ## Açıklama — 13 Aralık 2026
 
 Uygulamanın veya eşik betiğinin yapay zekâ tarafından yeniden çalıştırılmadığına ilişkin önceki kayıtlar, ekibin kendi bilgisayarında yaptığı çalışmaları kapsamaz. Ekip uygulama kontrolünü ve eşik karşılaştırmasını tamamladığını bildirmiştir. Bu oturumda ChatGPT teknik belgelerin anlatımını ve bağlantılarını düzenledi; deney verileri ve kaynak kodu değişmedi. [Deney ve teslim kayıtları](docs/final_teslim_kontrol.md).
+
+## Oturum — 14 Aralık 2026 / Gölge ve ışık dayanıklılığı deneyi
+
+### Oturum bilgileri
+- Katılan öğrenci veya öğrenciler: Talha Bektaş
+- Kullanılan araç ve biliniyorsa model: Claude (Anthropic), Claude Opus 5.5
+- Çalışmanın amacı: Yönergeyi depo ile karşılaştırıp Talha’nın görev alanındaki eksikleri belirlemek; ışık ve gölge koşulunda üç yöntemin kararlılığını ölçen bir deney eklemek.
+- İlgili uygulama commit’i veya pull request: [öğrenci sonradan ekleyecek]
+
+### Yapay zekâ katkısı
+| İş | Katkı türü | İlgili dosya veya fonksiyon | Uygulama durumu |
+|---|---|---|---|
+| Proje yönergesi ile depo içeriğinin karşılaştırılması | Sonuç yorumlama | README.md, Rapor.md, data/labels.csv, GitHub PR/issue kayıtları | Öneri; depoya yazılmadı |
+| Dijital gölge ve ışık bozulmalarıyla dayanıklılık deneyi | Kod üretimi | tools/robustness.py (`soft_mask`, `perturbations`, `run`) | Dosyaya uygulandı ve 101 fotoğrafla çalıştırıldı |
+| Deney için birim testler | Test hazırlama | tests/test_robustness.py | Dosyaya uygulandı ve test edildi (23 testin tamamı geçti) |
+| Birleşik yöntemin gölgede başarısız olma nedeninin incelenmesi | Hata ayıklama | src/vision.py `prepare`, src/morphology.py `combine` | Ölçüldü; kod değiştirilmedi |
+| Deney sonuçlarının belgelenmesi | Dokümantasyon | results/talha/README.md, Rapor.md bölüm 5 ve 7, README.md | Dosyaya uygulandı |
+
+### Yöntem ve ders kapsamına uygunluk
+- Bozulmalar yalnızca piksel değerlerini çarpan haritalarla yapıldı (sabit karartma/parlatma ve Gauss ile yumuşatılmış çokgen gölge). Kararlar mevcut arka plan farkı, Canny kenar ve birleşik yöntemlerle verildi.
+- Kayıtlı eşikler (`data/config.json`) değiştirilmedi. Test kümesi yalnızca ölçüm için kullanıldı.
+- Model, öğrenilen sınıflandırıcı veya çalışma anında yapay zekâ çağrısı eklenmedi.
+- Yönergeye göre dijital bozulmalar ek deneydir ve gerçek çekimin yerine geçmez. Bu, results/talha/README.md içinde belirtildi.
+
+### Literatür taramasına yapay zekâ katkısı
+Bu oturumda literatür taramasına katkı sağlanmadı.
+
+### Doğrulama ve açık sorunlar
+- Çalıştırılan: `python -m tools.robustness` (101 fotoğraf × 6 koşul × 3 yöntem). "orijinal" koşulunun sonuçları results/talha/metrics.csv ile birebir aynı çıktı. `python -m unittest discover -s tests`: 23 test geçti. `python -m tools.verify` rapordaki ölçümleri yeniden üretti.
+- Gözlem: koridoru kesen gölgede DSC_9405 için koridor medyanı 167’den 46’ya düştü ve birleşik yöntemin `brighter` koşulu kareyi neredeyse tamamen dolu işaretledi.
+- Çalıştırılmayan: gerçek gölgeli maket çekimi yok. Keskin kenarlı gerçek gölgede kenar yönteminin davranışı ölçülmedi. Yerel aydınlatma kestirimi iyileştirmesi önerildi, denenmedi.
+- Bu oturumda GitHub’a gönderim yapılmadı. Ekip büyüklüğü, `final-v1` etiketi ve PR incelemesi gibi teslim maddeleri öğrenciler tarafından tamamlanacak.
+
+### Öğrencinin dolduracağı bölüm
+- Yapay zekâ çıktısında neyi değiştirdik veya reddettik, neden? Şimdilik bir değişiklik yapmadık.
+- Hangi kodu ve sonucu kendimiz kontrol ettik? Deneyde kullanılan maket fotoğraflarını kendim çektiğim için görselleri kontrol ettim. Deney betiğini ve testleri kendi bilgisayarımda çalıştırmadım.
+- Önerilen kaynaklardan hangilerini kendimiz okuyup doğruladık? Bu oturumda kaynak önerilmedi.
+- Yapay zekânın kaynak bilgisi veya yorumunda hangi düzeltmeleri yaptık? Bu oturumda kaynak önerilmedi.
+- Bu oturumda ne öğrendik? Dijital görüntü işlemeyle neler yapılabileceğini ve görüntü işleme yazılımlarının hayatımızda önemli bir yer tuttuğunu öğrendim.
+- Kaydı kontrol eden öğrenciler: Talha Bektaş ve Samet Aydemir (ayrıntılı kontrolü Samet yaptı).
