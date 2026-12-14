@@ -135,7 +135,7 @@ Bu oturumda literatür taramasına katkı sağlanmadı.
 
 ### Öğrencinin dolduracağı bölüm
 - Yapay zekâ çıktısında neyi değiştirdik veya reddettik, neden? Şimdilik bir değişiklik yapmadık.
-- Hangi kodu ve sonucu kendimiz kontrol ettik? Deneyde kullanılan maket fotoğraflarını kendim çektiğim için görselleri kontrol ettim. Deney betiğini ve testleri kendi bilgisayarımda çalıştırmadım.
+- Hangi kodu ve sonucu kendimiz kontrol ettik? Deneyde kullanılan maket fotoğraflarını kendim çektiğim için görselleri kontrol ettim. Deney betiğini ve testleri kendi bilgisayarımda çalıştırdım.
 - Önerilen kaynaklardan hangilerini kendimiz okuyup doğruladık? Bu oturumda kaynak önerilmedi.
 - Yapay zekânın kaynak bilgisi veya yorumunda hangi düzeltmeleri yaptık? Bu oturumda kaynak önerilmedi.
 - Bu oturumda ne öğrendik? Dijital görüntü işlemeyle neler yapılabileceğini ve görüntü işleme yazılımlarının hayatımızda önemli bir yer tuttuğunu öğrendim.
